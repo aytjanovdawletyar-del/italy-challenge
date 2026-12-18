@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="kaa"><head><meta charset="utf-8"><title>ITALY CHALLENGE 🇮🇹</title>
+<meta name="claude:search" content="Italiya geografiyası boyınsha interaktiv oyın. Eki yamasa úsh komanda tórt basqıshta básekilesedi: detektiv, auktsion, karta hám fakt yamasa jalǵan. Jasıl, aq hám qızıl reńlerdegi quiz oyını.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#009246">
+<style>
+:root{--g:#009246;--gd:#00692f;--r:#ce2b37;--ink:#17301f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+button,input{font-family:inherit;touch-action:manipulation}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 0 0,#cfeedb,transparent 45%),radial-gradient(circle at 100% 100%,#fbd5d9,transparent 45%),#faf8f2;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;-webkit-text-size-adjust:100%}
+#app{max-width:820px;margin:0 auto;padding:14px}
+.flag{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--g) 33%,#fff 33% 66%,var(--r) 66%);box-shadow:0 0 0 1px #0001}
+.hero{text-align:center;padding:18px 0 6px}
+.hero h1{font-size:32px;margin:14px 0 6px;letter-spacing:1px;color:var(--gd)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{font-size:clamp(28px,7vw,48px);background:linear-gradient(90deg,var(--g),#1b1b1b 50%,var(--r));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
+.hero p{margin:0 0 14px;opacity:.75}
+.card{background:#fff;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 10px 30px #0a3d1f1f,0 0 0 1px #0001;animation:up .5s both}
+.ttl{font-weight:800;font-size:19px;margin-bottom:10px}
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.seg button{flex:1;padding:12px;border-radius:14px;border:2px solid #d8e6dc;background:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--g);color:#fff;border-color:var(--g);transform:scale(1.03)}
+.names input{display:block;width:100%;padding:12px 14px;margin:8px 0;border-radius:12px;border:2px solid #d8e6dc;font-size:16px}
+.names input:focus{outline:none;border-color:var(--g)}
+.btn{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 6px 16px #00924644;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--r);border:2px solid var(--r);box-shadow:none;font-size:15px}
+.btn.red{background:linear-gradient(135deg,var(--r),#9c1c26);box-shadow:0 6px 16px #ce2b3744}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.chip{background:#fff;border-radius:16px;padding:12px;font-size:14px;box-shadow:0 0 0 1px #0001}
+.chip b{display:block;font-size:22px}
+.sb{display:flex;gap:8px;position:-webkit-sticky;position:sticky;top:0;z-index:5;padding:6px 0;background:#faf8f2ee}
+.tm{flex:1;background:#fff;border-radius:16px;padding:8px 10px;text-align:center;border:3px solid transparent;box-shadow:0 4px 12px #0001;transition:.3s}
+.tm b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm span{font-size:26px;font-weight:900;display:inline-block}
+.c0 span{color:var(--g)}.c1 span{color:var(--r)}.c2 span{color:#1e5aa8}
+.tm.on{border-color:#f2b705;transform:translateY(-2px);box-shadow:0 8px 20px #f2b70555}
+.pop span{animation:pop .6s}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.tabs button{flex:1;min-width:92px;padding:10px 6px;border-radius:12px;border:0;background:#ffffffcc;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;transition:.2s}
+.tabs button.on{background:var(--ink);color:#fff}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;opacity:.85;margin-bottom:10px;flex-wrap:wrap}
+.clue{background:#f1f8f3;border-left:5px solid var(--g);padding:10px 12px;border-radius:10px;margin:8px 0;animation:up .4s both}
+.clue i{display:block;font-size:12px;color:var(--gd);font-style:normal;font-weight:800;text-transform:uppercase}
+.pts{margin:10px 0;font-size:15px}
+.q{font-size:20px;font-weight:700;margin:6px 0 10px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;padding:13px;border-radius:14px;border:2px solid #dbe6de;background:#fff;font-size:16px;cursor:pointer;transition:.2s;color:var(--ink)}
+.opt:active:not(:disabled){border-color:var(--g);transform:scale(.98)}
+.opt em{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#eef5f0;font-style:normal;font-weight:800}
+.opt.ok{background:#dff5e7;border-color:var(--g);animation:pulse .7s}
+.opt.bad{background:#fde3e5;border-color:var(--r);animation:shake .5s}
+.fb{margin-top:12px;padding:12px;border-radius:14px;animation:up .4s both}
+.fb.g{background:#dff5e7;color:#0b5a2b}.fb.r{background:#fde3e5;color:#8e1822}
+.fb p{margin:6px 0 0}
+.shake{animation:shake .5s}
+.bets{display:flex;gap:10px}.bets button{flex:1;padding:16px 6px;border-radius:14px;border:2px solid #f2b705;background:#fff8dc;font-size:20px;font-weight:900;cursor:pointer;transition:.2s}
+.bets button:active{transform:scale(1.07);background:#ffeea0}
+.mapw{background:linear-gradient(#d9ecfb,#bcdcf3);border-radius:18px;padding:6px;margin-top:8px}
+svg{width:100%;height:auto;max-height:62vh;display:block}
+.land{fill:#e9f5d8;stroke:var(--g);stroke-width:3;stroke-linejoin:round}
+.sea{font-size:12px;fill:#2c6b99;font-style:italic;opacity:.8}
+.pin{cursor:pointer}
+.pin circle{fill:var(--r);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;transition:.2s}
+.pin:active circle{transform:scale(1.35)}
+.pin circle.hit{fill:transparent!important;stroke:none!important;animation:none!important;transform:none!important}
+.pin.ok circle{fill:var(--g);animation:pulse .8s infinite}
+.pin.bad circle{fill:#444;animation:shake .5s}
+.pl{font-size:14px;font-weight:800;fill:#0b3d1f}.plb{fill:#fff;stroke:var(--g);stroke-width:2}
+.done{text-align:center;padding:14px;font-size:22px;font-weight:800}
+.rk{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:#f5f8f6;margin:8px 0;font-size:18px;animation:up .5s both}
+.rk.w{background:linear-gradient(90deg,#fff1b8,#ffe07a);font-size:22px;font-weight:800}
+.rk span{margin-left:auto;font-weight:900}
+.cf{will-change:transform;position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;z-index:99;pointer-events:none;box-shadow:0 0 0 1px #0002;animation:fall 1.8s ease-in forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.7)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg);opacity:.9}}
+@media(max-width:480px){.q{font-size:18px}.card{padding:14px}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const T=["Geografiyalıq Detektiv","Geografiyalıq Auktsion","Joǵalǵan Karta","Fakt yamasa Jalǵan"];
+const IC=["🕵️","💰","🗺️","⚖️"];
+const D=[
+[{c:["Bul – Italiyanıń eń uzın dáryası.","Uzınlıǵı shama menen 652 km.","Alp taw etegınen baslanıp, Adriatika teńizine quyadı."],o:["Tibr dáryası","Po dáryası","Arno dáryası","Adije dáryası"],a:1},
+{c:["Bul – háreketshi vulkan.","Ol Sitsiliya atawında jaylasqan.","Biyikligi shama menen 3300 m, Evropadaǵı eń biyik háreketshi vulkan."],o:["Vezuviy","Stromboli","Etna","Elbrus"],a:2},
+{c:["Bul – dúnyadaǵı eń kishi mámleketlerdiń biri.","Ol Italiya aymaǵınıń ishinde, Rim qalasında jaylasqan.","Katolik shirkewiniń orayı hám Rim papasınıń rezidenciyası."],o:["San-Marino","Monako","Malta","Vatikan"],a:3},
+{c:["Bul qala júzden aslam atawshada jaylasqan.","Onıń kóshelerinde avtomobil emes, kanallar hám gondolalar bar.","Adriatika teńizi jaǵasındaǵı Veneto aymaǵınıń orayı."],o:["Venetsiya","Genuya","Milan","Bolonya"],a:0},
+{c:["Bul – Italiyanıń eń úlken kóli.","Ol Alp taw etegindegi Lombardiya, Veneto hám Trentino aymaqlarınıń shegarasında jaylasqan.","Maydanı shama menen 370 km²."],o:["Komo kóli","Mayore kóli","Garda kóli","Trasimeno kóli"],a:2}],
+[{q:"Italiya qaysı úsh teńiz benen qorshalǵan?",o:["Baltika, Qara hám Kaspiy","Tirren, Adriatika hám Ioniya","Arab, Qızıl hám Sarı","Barens, Aq hám Kara"],a:1,e:"Italiya Orta jer teńizi hawzasında jaylasqan."},
+{q:"Italiyanıń eń úlken atawı qaysı?",o:["Sardiniya","Sitsiliya","Elba","Korsika"],a:1,e:"Sitsiliya – Orta jer teńizindegi eń úlken ataw."},
+{q:"Qaysı mámleket Italiya menen shegaralaspaydı?",o:["Franciya","Shveytsariya","Germaniya","Sloveniya"],a:2,e:"Italiya Franciya, Shveytsariya, Avstriya hám Sloveniya menen shegaralasadı."},
+{q:"Italiyanıń arqasındaǵı sanaat, bank hám moda orayı bolǵan qala qaysı?",o:["Neapol","Palermo","Bari","Milan"],a:3},
+{q:"Italiya xalqınıń sanı shama menen qansha?",o:["25 mln","90 mln","59 mln","120 mln"],a:2},
+{q:"Italiyanıń arqa shegarasında qaysı taw sisteması sozılǵan?",o:["Kavkaz","Karpat","Ural","Alp"],a:3,e:"Alp taw sisteması Italiyanı Evropanıń qalǵan bólegi menen ajıratıp turadı."}],
+null,
+[{q:"Italiyanıń paytaxtı – Rim qalası.",a:0},
+{q:"Vezuviy vulkanı Sitsiliya atawında jaylasqan.",a:1,e:"Vezuviy Neapol qalasınıń janında, materikte jaylasqan."},
+{q:"Italiya Apennin yarım atawında jaylasqan.",a:0,e:"Yarım atawdıń forması etikke megzeydi."},
+{q:"Italiyada milliy valyuta – evro.",a:0},
+{q:"Garda – Italiyanıń eń uzın dáryası.",a:1,e:"Garda – kól. Eń uzın dárya – Po."},
+{q:"Sardiniya atawı Italiya quramına kiredi.",a:0},
+{q:"Piza munarası Florensiya qalasında jaylasqan.",a:1,e:"Piza munarası Piza qalasında jaylasqan."}]
+];
+D[3].forEach(x=>x.o=["✅ Fakt","❌ Jalǵan"]);
+const M=[{id:"rim",n:"Rim qalası"},{id:"milan",n:"Milan qalası"},{id:"ven",n:"Venetsiya qalası"},{id:"nea",n:"Neapol qalası"},{id:"etna",n:"Etna vulkanı"},{id:"sar",n:"Sardiniya atawı"}];
+const P={rim:[195,265,"Rim"],milan:[125,92,"Milan"],ven:[255,98,"Venetsiya"],nea:[238,302,"Neapol"],etna:[252,432,"Etna"],sar:[88,320,"Sardiniya"]};
+let S={n:2,nm:["1-komanda","2-komanda","3-komanda"],teams:[],cur:0,stage:0,idx:[0,0,0,0],hint:0,bet:0,res:null,pop:-1,view:"setup"};
+
+function saveN(){for(let i=0;i<3;i++){const e=$("#n"+i);if(e&&e.value.trim())S.nm[i]=e.value.trim()}}
+function setN(n){saveN();S.n=n;R()}
+function startG(){saveN();S.teams=S.nm.slice(0,S.n).map(name=>({name,score:0}));S.cur=0;S.stage=0;S.idx=[0,0,0,0];S.hint=0;S.bet=0;S.res=null;S.view="game";R();window.scrollTo(0,0)}
+function adv(){S.cur=(S.cur+1)%S.n;S.idx[S.stage]++;S.hint=0;S.bet=0;S.res=null}
+function nx(){adv();R();window.scrollTo(0,0)}
+function go(i){if(S.res)adv();S.hint=0;S.bet=0;S.stage=i;R();window.scrollTo(0,0)}
+function hint(){S.hint++;R()}
+function setBet(b){S.bet=b;R()}
+function give(ok,p,pen,x){const d=ok?p:(pen?-p:0);S.teams[S.cur].score+=d;S.pop=S.cur;S.res={ok,d,...x};R()}
+function ans(k){if(S.res)return;const s=S.stage,q=D[s][S.idx[s]];give(k===q.a,s==0?(3-S.hint)*10:s==1?S.bet:10,s==1,{p:k})}
+function pin(id){if(S.res)return;give(id===M[S.idx[2]].id,10,false,{p:id})}
+function boom(){for(let i=0;i<32;i++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${["#009246","#ffffff","#ce2b37","#f2c94c"][i%4]};animation-delay:${Math.random()*.4}s;--x:${(Math.random()-.5)*180}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+
+function setupH(){return `<div class="hero"><div class="flag"></div><h1>ITALY CHALLENGE 🇮🇹</h1><p>Italiya Respublikası geografiyası boyınsha interaktiv oyın · 10-klass</p></div>
+<div class="card"><div class="ttl">👥 Komandalar sanı</div>
+<div class="seg"><button class="${S.n==2?"on":""}" onclick="setN(2)">2 komanda</button><button class="${S.n==3?"on":""}" onclick="setN(3)">3 komanda</button></div>
+<div class="names">${[0,1,2].slice(0,S.n).map(i=>`<input id="n${i}" maxlength="18" value="${S.nm[i]}" placeholder="${i+1}-komandanıń atı">`).join("")}</div>
+<button class="btn" onclick="startG()">Oyındı baslaw ▶</button></div>
+<div class="chips"><div class="chip"><b>🕵️ 1</b>Anıq belgiler boyınsha obyektti tabıw</div><div class="chip"><b>💰 2</b>Stavka saylap, qıyın sorawlarǵa juwap beriw</div><div class="chip"><b>🗺️ 3</b>Italiya kartasında obyektti anıqlaw</div><div class="chip"><b>⚖️ 4</b>Tastıyıqlawdıń durıslıǵın anıqlaw</div></div>`}
+
+const head=()=>`<div class="sb">${S.teams.map((t,i)=>`<div class="tm c${i}${i===S.cur&&S.stage<4?" on":""}${i===S.pop?" pop":""}"><b>${t.name}</b><span>${t.score}</span></div>`).join("")}</div>`;
+const tabs=()=>`<div class="tabs">${T.map((t,i)=>`<button class="${S.stage===i?"on":""}" onclick="go(${i})">${IC[i]} ${i+1}-basqısh</button>`).join("")}<button class="${S.stage===4?"on":""}" onclick="go(4)">🏆 Nátiyje</button></div>`;
+
+function fb(q){if(!S.res)return"";const r=S.res;return `<div class="fb ${r.ok?"g":"r"}"><b>${r.ok?"Durıs! 🎉":"Qáte! 😬"} ${r.d>0?"+"+r.d:r.d} ball</b>${!r.ok&&q.o?`<p>Durıs juwap: <b>${q.o[q.a]}</b></p>`:""}${q.e?`<p>${q.e}</p>`:""}</div><button class="btn" onclick="nx()">Keyingisi ➜</button>`}
+function opts(q){return `<div class="opts">${q.o.map((o,k)=>{let c="opt";if(S.res){if(k===q.a)c+=" ok";else if(k===S.res.p)c+=" bad"}return `<button class="${c}" ${S.res?"disabled":""} onclick="ans(${k})"><em>${"ABCD"[k]}</em>${o}</button>`}).join("")}</div>`+fb(q)}
+
+function mapH(){const m=M[S.idx[2]];
+return `<div class="q">📍 Kartadan tabıń: <b>${m.n}</b></div><div class="mapw"><svg viewBox="0 0 420 480" role="img" aria-label="Italiya kartası">
+<path class="land" d="M60,90 L120,60 L190,50 L260,60 L300,85 L285,110 L270,130 L290,165 L320,200 L350,235 L395,275 L385,295 L350,290 L330,300 L345,330 L330,350 L300,335 L300,360 L275,385 L265,370 L275,340 L255,310 L215,280 L190,250 L160,220 L140,185 L110,165 L85,140 L70,118 Z"/>
+<path class="land" d="M180,430 L250,415 L270,430 L230,455 L190,450 Z"/><path class="land" d="M70,290 L105,285 L110,340 L85,355 L65,330 Z"/>
+<text class="sea" x="150" y="40">Alp taw sisteması</text><text class="sea" x="310" y="150">Adriatika teńizi</text><text class="sea" x="120" y="400">Tirren teńizi</text><text class="sea" x="300" y="410">Ioniya teńizi</text>
+${Object.keys(P).map(id=>{const p=P[id];let c="pin";if(S.res){if(id===m.id)c+=" ok";else if(id===S.res.p)c+=" bad"}return `<g class="${c}" onclick="pin('${id}')"><circle class="hit" cx="${p[0]}" cy="${p[1]}" r="24"/><circle cx="${p[0]}" cy="${p[1]}" r="10"/></g>`}).join("")}
+${S.res?`<rect class="plb" rx="8" x="${P[m.id][0]+14}" y="${P[m.id][1]-11}" width="${P[m.id][2].length*8+14}" height="22"/><text class="pl" x="${P[m.id][0]+21}" y="${P[m.id][1]+5}">${P[m.id][2]}</text>`:""}</svg></div>`+(S.res?fb({}):`<div class="pts">Durıs juwap: <b>+10 ball</b></div>`)}
+
+function stage(){const s=S.stage,L=s==2?M.length:D[s].length,i=S.idx[s];
+let h=`<div class="card${S.res&&!S.res.ok?" shake":""}"><div class="ttl">${IC[s]} ${T[s]}</div>`;
+if(i>=L){return h+`<div class="done">✅ Basqısh juwmaqlandı!</div><button class="btn red" onclick="go(${s<3?s+1:4})">${s<3?"Keyingi basqıshqa ótiw ➜":"Nátiyjelerdi kóriw 🏆"}</button></div>`}
+h+=`<div class="meta"><span>Tapsırma ${i+1}/${L}</span><span>Kezek: <b>${S.teams[S.cur].name}</b></span></div>`;
+if(s==0){const q=D[0][i];h+=`<div class="clues">${q.c.slice(0,S.hint+1).map((c,k)=>`<div class="clue"><i>Anıq belgi ${k+1}</i>${c}</div>`).join("")}</div>`;
+if(!S.res&&S.hint<2)h+=`<button class="btn ghost" onclick="hint()">🔎 Taǵı bir anıq belgi (−10 ball)</button>`;
+h+=`<div class="pts">Házirgi ball: <b>${(3-S.hint)*10}</b></div><div class="q">Bul qanday obyekt?</div>`+opts(q)}
+else if(s==1){const q=D[1][i];
+if(!S.bet)h+=`<div class="q">💰 Stavkańızdı saylań</div><div class="pts">Durıs juwap: +stavka · Qáte juwap: −stavka</div><div class="bets">${[10,20,30].map(b=>`<button onclick="setBet(${b})">${b}</button>`).join("")}</div>`;
+else h+=`<div class="pts">Stavka: <b>${S.bet} ball</b></div><div class="q">${q.q}</div>`+opts(q)}
+else if(s==2)h+=mapH();
+else{const q=D[3][i];h+=`<div class="q">${q.q}</div>`+opts(q)}
+return h+`</div>`}
+
+function final(){const r=[...S.teams].sort((a,b)=>b.score-a.score),tie=r.filter(t=>t.score===r[0].score);
+return `<div class="card"><div class="ttl">🏆 Oyın nátiyjesi</div><div class="done">${tie.length>1?"🤝 Teńlik! "+tie.map(t=>t.name).join(", "):"🥇 Jeńimpaz: "+r[0].name+"!"}</div>
+${r.map((t,i)=>`<div class="rk${t.score===r[0].score?" w":""}">${["🥇","🥈","🥉"][i]} ${t.name}<span>${t.score} ball</span></div>`).join("")}
+<button class="btn" onclick="S.view='setup';R()">Qaytadan oynaw 🔄</button></div>`}
+
+function R(){const a=$("#app");
+if(S.view==="setup"){a.innerHTML=setupH();return}
+a.innerHTML=`<div class="flag"></div>`+head()+tabs()+(S.stage===4?final():stage());
+S.pop=-1;
+if(S.res&&S.res.ok||S.stage===4)boom();const f=document.querySelector(".fb+.btn");if(f&&S.res)f.scrollIntoView({block:"nearest"})}
+try{const x=window.TelegramWebviewProxy;if(x&&x.postEvent){x.postEvent("web_app_ready","{}");x.postEvent("web_app_expand","{}");x.postEvent("web_app_set_header_color",JSON.stringify({color:"#009246"}))}}catch(e){}
+R();
+</script></body></html>
